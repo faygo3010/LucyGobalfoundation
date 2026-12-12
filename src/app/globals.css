@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Lucy Global Foundation: warm and natural ────────────────────────
+   Light theme: cream paper, deep brown ink, terracotta accent, gold glow
+   and a deep forest green for the occasional panel.
+
+   Token names are roles, not colours: `paper` is the page, `ink` is the
+   text, `signal` is the accent. `night` and `snow` never swap; they are
+   for anything that must stay dark or light whatever the section (photo
+   scrims, text on the dark panels, text on a terracotta button).        */
+:root {
+  color-scheme: light;
+
+  --paper: #f6f1e7;
+  --paper-deep: #efe6d6;
+  --chalk: #fffaf1;
+  --ink: #2a1d14;
+  --ink-soft: #ecdcc4;
+  --signal: #a8441f;
+  --glow: #e2a93b;
+  --forest: #1f5a3d;
+  --night: #140d08;
+  --snow: #fbf7ef;
+
+  --hairline: color-mix(in oklab, var(--ink) 14%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--ink) 28%, transparent);
+
+  --shadow-soft: 0 1px 2px rgb(42 29 20 / 0.06), 0 12px 32px -12px rgb(42 29 20 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(42 29 20 / 0.08), 0 20px 44px -14px rgb(42 29 20 / 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* shadcn tokens, re-tinted to the palette above */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--chalk);
+  --card-foreground: var(--ink);
+  --popover: var(--chalk);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: #6b5a4a;
+  --accent: var(--signal);
+  --accent-foreground: var(--snow);
+  --destructive: #b3261e;
+  --border: var(--hairline);
+  --input: var(--hairline-strong);
+  --ring: var(--signal);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-chalk: var(--chalk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-signal: var(--signal);
+  --color-glow: var(--glow);
+  --color-forest: var(--forest);
+  --color-night: var(--night);
+  --color-snow: var(--snow);
+  --color-hairline: var(--hairline);
+
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  }
+  /* Fraunces, a soft, warm serif. SOFT rounds the terminals; opsz follows
+     the type size automatically. */
+  .font-display {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-variation-settings: "SOFT" 60;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+  /* Small uppercase labels, set in Geist. */
+  .label-caps {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  ::selection {
+    background: var(--glow);
+    color: var(--night);
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Soft rounded card on the cream page. */
+  .card {
+    border: 1px solid var(--hairline);
+    background: var(--chalk);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-soft);
+  }
+  .card-forest {
+    background: var(--forest);
+    color: var(--snow);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-lift);
+  }
+  .card-night {
+    background: var(--night);
+    color: var(--snow);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Pill buttons with a gentle lift. */
+  .btn {
+    border-radius: 9999px;
+    transition:
+      transform 220ms var(--ease-out),
+      box-shadow 220ms var(--ease-out),
+      background-color 200ms,
+      color 200ms,
+      border-color 200ms;
+    box-shadow: 0 6px 18px -8px rgb(42 29 20 / 0.45);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px rgb(42 29 20 / 0.5);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
