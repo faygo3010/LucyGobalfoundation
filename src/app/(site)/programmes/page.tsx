@@ -41,10 +41,10 @@ export default function ProgrammesPage() {
                       className="object-cover"
                     />
                   ) : (
-                    // VISUALS-PENDING: replace with the clean-water photo.
+                    // Fallback for a focus area without a photo.
                     <div
                       role="img"
-                      aria-label="Clean water, illustrated with a water drop"
+                      aria-label={area.title}
                       className="flex h-full min-h-72 items-center justify-center bg-gradient-to-br from-forest to-[#17452f]"
                     >
                       <FocusIcon name={area.icon} className="size-24 text-glow" />

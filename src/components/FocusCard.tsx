@@ -30,10 +30,10 @@ export default function FocusCard({
             className="object-cover object-[50%_25%] transition-transform duration-700 ease-out group-hover:scale-105"
           />
         ) : (
-          // VISUALS-PENDING: replace this panel with the clean-water photo.
+          // Fallback for a focus area without a photo.
           <div
             role="img"
-            aria-label="Clean water, illustrated with a water drop"
+            aria-label={area.title}
             className="flex h-full items-center justify-center bg-gradient-to-br from-forest to-[#17452f]"
           >
             <FocusIcon name={area.icon} className="size-20 text-glow" />

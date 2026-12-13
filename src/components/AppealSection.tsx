@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Appeal } from "@/lib/content";
 import Reveal from "@/components/Reveal";
 import { ArrowLink, Eyebrow, Leaf } from "@/components/ui-bits";
@@ -10,6 +11,17 @@ export default function AppealSection({ appeal }: { appeal: Appeal }) {
     <section id="appeal" className="scroll-mt-28 px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
       <Reveal className="mx-auto max-w-6xl">
         <div className="card-forest relative overflow-hidden p-8 sm:p-12">
+          <Image
+            src="/images/classroom.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 1152px) 100vw, 1152px"
+            className="object-cover opacity-20 mix-blend-luminosity"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-forest via-forest/85 to-forest/60"
+          />
           <div
             aria-hidden="true"
             className="absolute -right-24 -top-24 size-80 rounded-full bg-glow/15 blur-3xl"

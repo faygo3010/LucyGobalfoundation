@@ -118,9 +118,8 @@ export const focusAreas: FocusArea[] = [
       "Reading materials and reading support",
       "Scholarships to help children stay in school",
     ],
-    // VISUALS-PENDING: swap in the children-reading-under-a-tree photo.
-    image: "/images/girl.jpg",
-    alt: "A smiling schoolgirl in a school uniform holding her exercise books in warm evening light",
+    image: "/images/reading.jpg",
+    alt: "Schoolchildren in orange uniforms reading books together on a bench under a shade tree",
     icon: "book",
   },
   {
@@ -179,10 +178,8 @@ export const focusAreas: FocusArea[] = [
       "Local water committees to care for each water point",
       "Hygiene education",
     ],
-    // VISUALS-PENDING: swap in the children-at-a-borehole photo. Until then
-    // the card shows a colour panel with an icon.
-    image: "",
-    alt: "",
+    image: "/images/water.jpg",
+    alt: "Children filling yellow jerrycans with clean water at a blue hand-pump borehole",
     icon: "drop",
   },
 ];
@@ -305,6 +302,22 @@ export const gallery: GalleryItem[] = [
     summary: "A schoolgirl with her exercise books, ready to learn.",
     image: "/images/girl.jpg",
     alt: "A smiling schoolgirl in a school uniform holding her exercise books in warm evening light",
+  },
+  {
+    slug: "reading-under-the-tree",
+    title: "Reading under the tree",
+    location: "",
+    summary: "Pupils sharing books on a bench in the shade after class.",
+    image: "/images/reading.jpg",
+    alt: "Schoolchildren in orange uniforms reading books together on a bench under a shade tree",
+  },
+  {
+    slug: "clean-water",
+    title: "Clean water",
+    location: "",
+    summary: "Children filling jerrycans at a village borehole.",
+    image: "/images/water.jpg",
+    alt: "Children filling yellow jerrycans with clean water at a blue hand-pump borehole",
   },
 ];
 

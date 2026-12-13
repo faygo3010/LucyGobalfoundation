@@ -21,9 +21,7 @@ Search the code for `TO CONFIRM` and `VISUALS-PENDING`.
 - [ ] Admin password, session secret, Upstash Redis and Vercel Blob connected
 
 ## Photos
-- [ ] The four photos in `public/images/` are illustrative. Replace them, and the gallery seed, with the foundation's own photos (with consent, especially for children).
+- [ ] The seven photos in `public/images/` are AI-generated and illustrative. Replace them, and the gallery seed, with the foundation's own photos (with consent, especially for children).
 
 ## VISUALS-PENDING
-- `src/lib/site-config.ts` Education: uses `girl.jpg`; swap for the children-reading-under-a-tree photo.
-- `src/lib/site-config.ts` Clean water: no photo; swap for the children-at-a-borehole photo. Panels in `src/components/FocusCard.tsx` and `src/app/(site)/programmes/page.tsx`.
-- `src/components/HeroScrollVideo.tsx`: unused; adapt and use once the hero classroom keyframes and scroll video exist. Still contains template copy and asset paths.
+- `src/components/HeroScrollVideo.tsx`: unused (the homepage uses the photo hero). Optional: a scroll-scrubbed hero video, which needs Higgsfield video credits. Still contains template copy and asset paths.
