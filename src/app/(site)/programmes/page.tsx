@@ -7,7 +7,7 @@ import { ArrowLink, Check, FocusIcon, PageHeader } from "@/components/ui-bits";
 export const metadata: Metadata = {
   title: "Our programmes",
   description:
-    "Lucy Global Foundation's focus areas in Ghana: education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people.",
+    "Lucy Dzorgbenyiue Global Memorial Foundation's focus areas in Ghana: education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people.",
   alternates: { canonical: "/programmes" },
 };
 

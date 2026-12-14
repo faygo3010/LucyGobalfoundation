@@ -83,7 +83,7 @@ export default function HeroPhoto() {
           data-hero-in
           className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-snow/90 sm:text-lg"
         >
-          Lucy Global Foundation works alongside Ghanaian communities on
+          Lucy Dzorgbenyiue Global Memorial Foundation works alongside Ghanaian communities on
           education, health, women&apos;s livelihoods, youth skills and clean
           water.
         </p>

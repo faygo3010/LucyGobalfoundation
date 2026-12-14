@@ -61,7 +61,7 @@ export default function Navbar() {
           >
             <Logo
               size={38}
-              textClassName="text-[15px] sm:text-[17px] text-ink truncate"
+              textClassName="text-[15px] sm:text-[17px] text-ink"
             />
           </Link>
 

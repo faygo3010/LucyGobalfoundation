@@ -3,13 +3,19 @@
 // supply the real detail before launch. Nothing below is a claim about
 // results, founders, dates or registration. See TO-CONFIRM.md.
 export const siteConfig = {
-  name: "Lucy Global Foundation",
-  legalName: "Lucy Global Foundation", // TO CONFIRM: exact registered name
-  shortName: "Lucy Global Foundation",
-  alternateNames: ["Lucy Global Foundation Ghana", "LucyGlobalFoundation"],
+  name: "Lucy Dzorgbenyiue Global Memorial Foundation",
+  legalName: "Lucy Dzorgbenyiue Global Memorial Foundation", // TO CONFIRM: exact registered name
+  shortName: "Lucy Dzorgbenyiue Global Memorial Foundation",
+  // Shown on two lines in the logo, because the full name is long.
+  wordmark: ["Lucy Dzorgbenyiue", "Global Memorial Foundation"],
+  alternateNames: [
+    "Lucy Dzorgbenyiue Foundation",
+    "Lucy Dzorgbenyiue Memorial Foundation",
+    "Lucy Global Memorial Foundation",
+  ],
   tagline: "Opening doors for children, women and communities across Ghana.",
   description:
-    "Lucy Global Foundation is a non-profit supporting children, women and communities across Ghana through education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people.",
+    "Lucy Dzorgbenyiue Global Memorial Foundation is a non-profit supporting children, women and communities across Ghana through education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people.",
 
   phone: "+233 00 000 0000", // TO CONFIRM
   phoneHref: "tel:+233000000000", // TO CONFIRM
@@ -86,7 +92,7 @@ export const about = {
   ],
   // TO CONFIRM: the foundation's real story (who started it, when, why).
   storyPlaceholder:
-    "We are preparing to share how Lucy Global Foundation began and the people behind it. Please check back soon, or get in touch and we will tell you directly.",
+    "We are preparing to share how Lucy Dzorgbenyiue Global Memorial Foundation began and the people behind it. Please check back soon, or get in touch and we will tell you directly.",
   // TO CONFIRM: real trustees / team members, names and roles. None invented.
   teamPlaceholder:
     "Our team and trustees will be introduced here. If you would like to meet us or learn more, please get in touch.",
@@ -286,7 +292,7 @@ export const waysToHelp = [
     body: "Tell a friend, share our page, or invite us to speak. Awareness is a real way to help.",
     cta: "Share on WhatsApp",
     href: `https://wa.me/?text=${encodeURIComponent(
-      "Lucy Global Foundation supports children, women and communities across Ghana: https://www.lucyglobalfoundation.org",
+      "Lucy Dzorgbenyiue Global Memorial Foundation supports children, women and communities across Ghana: https://www.lucyglobalfoundation.org",
     )}`,
     external: true,
   },

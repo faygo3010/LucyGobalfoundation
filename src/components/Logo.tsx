@@ -50,11 +50,16 @@ export default function Logo({
       <LogoMark size={size} className="shrink-0" />
       <span
         className={cn(
-          "font-display min-w-0 overflow-hidden leading-tight",
+          "font-display min-w-0 overflow-hidden leading-[1.15]",
           textClassName,
         )}
       >
-        {siteConfig.shortName}
+        <span className="block whitespace-nowrap">
+          {siteConfig.wordmark[0]}
+        </span>
+        <span className="block whitespace-nowrap text-[0.62em] font-medium uppercase tracking-[0.14em] opacity-75">
+          {siteConfig.wordmark[1]}
+        </span>
       </span>
     </span>
   );

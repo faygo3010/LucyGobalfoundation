@@ -13,7 +13,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <header className="border-b border-hairline bg-chalk px-4 sm:px-6">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-3 py-4">
           <Link href="/admin" className="font-display text-xl text-ink">
-            Lucy Global Foundation <span className="text-signal">admin</span>
+            Lucy Dzorgbenyiue Global Memorial Foundation <span className="text-signal">admin</span>
           </Link>
           <AdminNav />
           <div className="ml-auto flex items-center gap-2">

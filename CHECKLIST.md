@@ -1,4 +1,4 @@
-# Build checklist: Lucy Global Foundation
+# Build checklist: Lucy Dzorgbenyiue Global Memorial Foundation
 
 Legend: `[ ]` to do · `[x]` done and verified · `[!]` needs the client
 

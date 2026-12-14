@@ -1,4 +1,4 @@
-# Lucy Global Foundation website
+# Lucy Dzorgbenyiue Global Memorial Foundation website
 
 Next.js 16 site for a non-profit in Ghana. See `BRIEF.md` for the structure and `TO-CONFIRM.md` for what the foundation must supply.
 

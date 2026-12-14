@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "women's cooperatives Ghana",
     "clean water Ghana",
     "volunteer in Ghana",
-    "Lucy Global Foundation",
+    "Lucy Dzorgbenyiue Global Memorial Foundation",
   ],
   robots: { index: true, follow: true },
   openGraph: {

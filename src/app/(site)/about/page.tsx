@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About us"
         title="Opening doors, hand in hand with communities"
-        lede="Lucy Global Foundation is a non-profit working across Ghana on education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people."
+        lede="Lucy Dzorgbenyiue Global Memorial Foundation is a non-profit working across Ghana on education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people."
       />
 
       {/* Mission & vision */}

@@ -1,7 +1,7 @@
-# Brief: Lucy Global Foundation
+# Brief: Lucy Dzorgbenyiue Global Memorial Foundation
 
 ## What the site is
-A website for Lucy Global Foundation, a non-profit (NGO) in Ghana. It explains the foundation's focus areas, shows how people can help, and takes enquiries (donation, volunteering, partnership, general). It is built from the business-website template (Next.js 16, Tailwind 4, GSAP, Resend, password-protected admin panel).
+A website for Lucy Dzorgbenyiue Global Memorial Foundation, a non-profit (NGO) in Ghana. It explains the foundation's focus areas, shows how people can help, and takes enquiries (donation, volunteering, partnership, general). It is built from the business-website template (Next.js 16, Tailwind 4, GSAP, Resend, password-protected admin panel).
 
 No verified public information about the foundation was found, so nothing is invented: no founders, dates, registration numbers, statistics, testimonials, partners or awards. Every unknown is a `// TO CONFIRM` placeholder (see `TO-CONFIRM.md`). There is no stats/impact section on purpose.
 

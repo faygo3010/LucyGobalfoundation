@@ -7,7 +7,7 @@ import { ArrowLink, PageHeader } from "@/components/ui-bits";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Photos and stories from the field: Lucy Global Foundation's work with children, women and communities across Ghana.",
+    "Photos and stories from the field: Lucy Dzorgbenyiue Global Memorial Foundation's work with children, women and communities across Ghana.",
   alternates: { canonical: "/gallery" },
 };
 
