@@ -7,7 +7,7 @@ import { ArrowLink, Check, FocusIcon, PageHeader } from "@/components/ui-bits";
 export const metadata: Metadata = {
   title: "Our programmes",
   description:
-    "Lucy Global Foundation's focus areas in Ghana: education, community health, women's livelihoods, youth skills and clean water.",
+    "Lucy Global Foundation's focus areas in Ghana: education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people.",
   alternates: { canonical: "/programmes" },
 };
 
@@ -16,7 +16,7 @@ export default function ProgrammesPage() {
     <>
       <PageHeader
         eyebrow="Programmes"
-        title="Five focus areas, shaped with communities"
+        title="Seven focus areas, shaped with communities"
         lede="Here is where we put our energy: the kinds of work we focus on, and how you can help each one along."
       />
 

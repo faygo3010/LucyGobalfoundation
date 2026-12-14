@@ -9,7 +9,7 @@ export const siteConfig = {
   alternateNames: ["Lucy Global Foundation Ghana", "LucyGlobalFoundation"],
   tagline: "Opening doors for children, women and communities across Ghana.",
   description:
-    "Lucy Global Foundation is a non-profit supporting children, women and communities across Ghana through education, community health, women's livelihoods, youth skills and clean water.",
+    "Lucy Global Foundation is a non-profit supporting children, women and communities across Ghana through education, community health, women's livelihoods, youth skills, clean water, disability inclusion and care for older people.",
 
   phone: "+233 00 000 0000", // TO CONFIRM
   phoneHref: "tel:+233000000000", // TO CONFIRM
@@ -63,7 +63,7 @@ export type EnquiryTypeValue = (typeof enquiryTypes)[number]["value"];
 // Mission and vision wording is a draft built from the brief. TO CONFIRM.
 export const about = {
   mission:
-    "To open doors for children, women and communities across Ghana through education, health, livelihoods, skills and clean water, working side by side with the communities themselves.",
+    "To open doors for children, women and communities across Ghana through education, health, livelihoods, skills, clean water, disability inclusion and care for older people, working side by side with the communities themselves.",
   vision:
     "A Ghana where every child can learn, every woman can earn a living with dignity, and every community has what it needs to thrive.",
   values: [
@@ -101,7 +101,7 @@ export type FocusArea = {
   /** Photo in /public/images, or empty for a colour panel with an icon. */
   image: string;
   alt: string;
-  icon: "book" | "heart" | "sprout" | "needle" | "drop";
+  icon: "book" | "heart" | "sprout" | "needle" | "drop" | "hand" | "home";
 };
 
 // TO CONFIRM which programmes are active. These are the foundation's focus
@@ -134,7 +134,7 @@ export const focusAreas: FocusArea[] = [
       "Help for families to reach nearby clinics",
     ],
     image: "/images/health.jpg",
-    alt: "A community nurse checking a smiling baby held in their mother's arms",
+    alt: "A community nurse listening to a baby's chest with a stethoscope as the mother smiles",
     icon: "heart",
   },
   {
@@ -181,6 +181,83 @@ export const focusAreas: FocusArea[] = [
     image: "/images/water.jpg",
     alt: "Children filling yellow jerrycans with clean water at a blue hand-pump borehole",
     icon: "drop",
+  },
+  {
+    slug: "disability-inclusion",
+    title: "Disability inclusion",
+    lede: "Making sure children and adults with disabilities can learn, work and belong.",
+    description:
+      "Disability should never decide whether a child goes to school or an adult can earn a living. We work with families, schools and communities to remove the barriers people with disabilities face, from getting around to being accepted.",
+    activities: [
+      "Mobility aids such as wheelchairs and walking frames",
+      "Support for schools and teachers to include every child",
+      "Skills training and livelihood support for young people and adults with disabilities",
+      "Family support and community awareness to challenge stigma",
+    ],
+    image: "/images/disability.jpg",
+    alt: "A smiling boy who uses a wheelchair working at a desk with classmates while their teacher helps",
+    icon: "hand",
+  },
+  {
+    slug: "older-people",
+    title: "Care for older people",
+    lede: "Company, care and practical support for elders, especially those living alone.",
+    description:
+      "Our elders raised families and built communities, and many now live alone or with little support. We help communities look after them: regular visits, help with health needs and everyday essentials, and making sure their voices are heard.",
+    activities: [
+      "Home visits and companionship for elders living alone",
+      "Help to reach health checks, glasses and medicines",
+      "Food and everyday essentials for those most in need",
+      "Bringing generations together through community events",
+    ],
+    image: "/images/elders.jpg",
+    alt: "An elderly woman in a kente-print cloth laughing and holding hands with a young community volunteer on a veranda",
+    icon: "home",
+  },
+];
+
+export type InclusionBandData = {
+  slug: string;
+  programme: string;
+  eyebrow: string;
+  headline: string;
+  body: string;
+  points: string[];
+  image: string;
+  alt: string;
+};
+
+// The two homepage bands that give these programmes extra room.
+export const inclusionBands: InclusionBandData[] = [
+  {
+    slug: "disability",
+    programme: "disability-inclusion",
+    eyebrow: "Disability inclusion",
+    headline: "Everyone belongs in the classroom",
+    body: "Children and adults with disabilities in Ghana too often miss out on school, work and community life. We work with families, teachers and local leaders to change that.",
+    points: [
+      "Wheelchairs and other mobility aids",
+      "Support for schools to include every child",
+      "Skills and livelihood training",
+      "Challenging stigma with families and communities",
+    ],
+    image: "/images/disability.jpg",
+    alt: "A smiling boy who uses a wheelchair working at a desk with classmates while their teacher helps",
+  },
+  {
+    slug: "elders",
+    programme: "older-people",
+    eyebrow: "Care for older people",
+    headline: "No elder left alone",
+    body: "Many older people, especially widows and those whose children have moved away, live alone with little support. We help communities make sure their elders are visited, cared for and respected.",
+    points: [
+      "Regular home visits and companionship",
+      "Help to reach health checks and medicines",
+      "Food and everyday essentials",
+      "Events that bring generations together",
+    ],
+    image: "/images/elders.jpg",
+    alt: "An elderly woman in a kente-print cloth laughing and holding hands with a young community volunteer on a veranda",
   },
 ];
 
@@ -249,7 +326,10 @@ export const appeal = {
   target: "",
   // TO CONFIRM: real GHS amounts. Example items only.
   gifts: [
-    { amount: "GHS xx (TO CONFIRM)", item: "A set of exercise books and pens for one child" },
+    {
+      amount: "GHS xx (TO CONFIRM)",
+      item: "A set of exercise books and pens for one child",
+    },
     { amount: "GHS xx (TO CONFIRM)", item: "A school bag" },
     { amount: "GHS xx (TO CONFIRM)", item: "A school uniform" },
     { amount: "GHS xx (TO CONFIRM)", item: "Reading books for a classroom" },
@@ -275,7 +355,8 @@ export const gallery: GalleryItem[] = [
     slug: "shea-butter-cooperative",
     title: "Women's shea butter cooperative",
     location: "",
-    summary: "Women working and laughing together as they process shea butter at golden hour.",
+    summary:
+      "Women working and laughing together as they process shea butter at golden hour.",
     image: "/images/shea.jpg",
     alt: "Women laughing together as they process shea butter in golden light on red earth",
   },
@@ -283,15 +364,16 @@ export const gallery: GalleryItem[] = [
     slug: "community-health-outreach",
     title: "Community health outreach",
     location: "",
-    summary: "A community nurse checks a smiling baby held by their mother.",
+    summary: "A community nurse checks a baby's health as the mother looks on.",
     image: "/images/health.jpg",
-    alt: "A community nurse checking a smiling baby held in their mother's arms",
+    alt: "A community nurse listening to a baby's chest with a stethoscope as the mother smiles",
   },
   {
     slug: "tailoring-training",
     title: "Tailoring training",
     location: "",
-    summary: "Young women learning to sew at a tailoring class, working with kente fabric.",
+    summary:
+      "Young women learning to sew at a tailoring class, working with kente fabric.",
     image: "/images/tailoring.jpg",
     alt: "Young women learning to sew at a tailoring training class, working with colourful kente fabric",
   },
@@ -318,6 +400,22 @@ export const gallery: GalleryItem[] = [
     summary: "Children filling jerrycans at a village borehole.",
     image: "/images/water.jpg",
     alt: "Children filling yellow jerrycans with clean water at a blue hand-pump borehole",
+  },
+  {
+    slug: "everyone-in-class",
+    title: "Everyone in class",
+    location: "",
+    summary: "A pupil who uses a wheelchair learning alongside his classmates.",
+    image: "/images/disability.jpg",
+    alt: "A smiling boy who uses a wheelchair working at a desk with classmates while their teacher helps",
+  },
+  {
+    slug: "time-with-elders",
+    title: "Time with our elders",
+    location: "",
+    summary: "A volunteer sharing an afternoon with an elder on her veranda.",
+    image: "/images/elders.jpg",
+    alt: "An elderly woman in a kente-print cloth laughing and holding hands with a young community volunteer on a veranda",
   },
 ];
 

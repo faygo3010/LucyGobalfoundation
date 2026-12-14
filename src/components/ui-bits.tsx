@@ -52,7 +52,14 @@ export function Leaf({ className }: { className?: string }) {
   );
 }
 
-export type IconName = "book" | "heart" | "sprout" | "needle" | "drop";
+export type IconName =
+  | "book"
+  | "heart"
+  | "sprout"
+  | "needle"
+  | "drop"
+  | "hand"
+  | "home";
 
 /** Line icons for the focus areas. */
 export function FocusIcon({
@@ -69,7 +76,9 @@ export function FocusIcon({
         <path d="M4 19V5M9 7h6" />
       </>
     ),
-    heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
+    heart: (
+      <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+    ),
     sprout: (
       <>
         <path d="M12 21v-9" />
@@ -79,11 +88,30 @@ export function FocusIcon({
     needle: (
       <>
         <path d="M5 19L19 5" />
-        <ellipse cx="17.5" cy="6.5" rx="1" ry="2.6" transform="rotate(45 17.5 6.5)" />
+        <ellipse
+          cx="17.5"
+          cy="6.5"
+          rx="1"
+          ry="2.6"
+          transform="rotate(45 17.5 6.5)"
+        />
         <path d="M5 19c2-3 4-3 5-6" />
       </>
     ),
     drop: <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />,
+    hand: (
+      <>
+        <circle cx="12" cy="5" r="2" />
+        <path d="M12 8v6M8 10l4 1 4-1M9 21l3-7 3 7" />
+      </>
+    ),
+    home: (
+      <>
+        <path d="M4 11l8-7 8 7" />
+        <path d="M6 10v10h12V10" />
+        <path d="M12 17s-2.5-1.5-2.5-3a1.5 1.5 0 0 1 2.5-1 1.5 1.5 0 0 1 2.5 1c0 1.5-2.5 3-2.5 3z" />
+      </>
+    ),
   };
   return (
     <svg
@@ -136,8 +164,10 @@ const TONES: Record<Tone, string> = {
   primary: "bg-signal text-snow hover:bg-[#8f3918]",
   gold: "bg-glow text-night hover:bg-[#edbb55]",
   light: "bg-chalk text-ink border border-hairline hover:bg-snow",
-  outline: "border border-ink/35 text-ink hover:border-signal hover:text-signal shadow-none",
-  "outline-dark": "border border-snow/45 text-snow hover:border-glow hover:text-glow shadow-none",
+  outline:
+    "border border-ink/35 text-ink hover:border-signal hover:text-signal shadow-none",
+  "outline-dark":
+    "border border-snow/45 text-snow hover:border-glow hover:text-glow shadow-none",
 };
 
 /** Pill call-to-action with a trailing arrow. */

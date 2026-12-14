@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { siteConfig, focusAreas, waysToHelp, commitments } from "@/lib/site-config";
+import {
+  siteConfig,
+  focusAreas,
+  waysToHelp,
+  commitments,
+  inclusionBands,
+} from "@/lib/site-config";
 import { getContent } from "@/lib/content";
 import HeroPhoto from "@/components/HeroPhoto";
 import AppealSection from "@/components/AppealSection";
@@ -8,6 +14,7 @@ import PhotoTile from "@/components/PhotoTile";
 import Reveal from "@/components/Reveal";
 import { Arrow, ArrowLink, Eyebrow, Leaf } from "@/components/ui-bits";
 import Link from "next/link";
+import InclusionBand from "@/components/InclusionBand";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,9 +32,9 @@ export default async function Home() {
         <Reveal className="mx-auto max-w-4xl text-center">
           <Eyebrow className="justify-center">Our mission</Eyebrow>
           <p className="font-display mt-6 text-balance text-3xl leading-[1.25] text-ink sm:text-4xl">
-            We believe every child, every woman and every community in Ghana
-            has the strength to build a better future. Our job is to help open
-            the doors.
+            We believe every child, every woman and every community in Ghana has
+            the strength to build a better future. Our job is to help open the
+            doors.
           </p>
           <div className="mt-8">
             <Link
@@ -48,7 +55,7 @@ export default async function Home() {
             <div>
               <Eyebrow>Where we focus</Eyebrow>
               <h2 className="font-display mt-5 max-w-xl text-balance text-4xl leading-[1.08] text-ink sm:text-5xl">
-                Five ways we work with communities
+                Seven ways we work with communities
               </h2>
             </div>
             <ArrowLink href="/programmes" tone="outline">
@@ -56,19 +63,26 @@ export default async function Home() {
             </ArrowLink>
           </Reveal>
 
-          <Reveal className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-6" stagger>
+          <Reveal
+            className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-12"
+            stagger
+          >
             {focusAreas.map((area, i) => (
               <div
                 key={area.slug}
                 data-reveal-item
-                className={i < 2 ? "md:col-span-3" : "md:col-span-2"}
+                className={
+                  i < 3
+                    ? "md:col-span-6 lg:col-span-4"
+                    : "md:col-span-6 lg:col-span-3"
+                }
               >
                 <FocusCard
                   area={area}
                   sizes={
-                    i < 2
-                      ? "(max-width: 768px) 100vw, 50vw"
-                      : "(max-width: 768px) 100vw, 33vw"
+                    i < 3
+                      ? "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   }
                 />
               </div>
@@ -76,6 +90,11 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* No one left behind: disability inclusion and older people */}
+      {inclusionBands.map((band, i) => (
+        <InclusionBand key={band.slug} band={band} flip={i % 2 === 1} />
+      ))}
 
       {/* Current appeal */}
       <AppealSection appeal={appeal} />
@@ -92,13 +111,22 @@ export default async function Home() {
             </h2>
           </Reveal>
 
-          <Reveal className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger>
+          <Reveal
+            className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+            stagger
+          >
             {waysToHelp.map((w, i) => (
-              <div key={w.title} data-reveal-item className="card flex flex-col p-7">
+              <div
+                key={w.title}
+                data-reveal-item
+                className="card flex flex-col p-7"
+              >
                 <span className="font-display text-3xl text-signal">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-display mt-3 text-2xl text-ink">{w.title}</h3>
+                <h3 className="font-display mt-3 text-2xl text-ink">
+                  {w.title}
+                </h3>
                 <p className="mt-3 text-pretty text-[15px] leading-relaxed text-ink/75">
                   {w.body}
                 </p>
@@ -137,7 +165,10 @@ export default async function Home() {
             </h2>
           </Reveal>
 
-          <Reveal className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2" stagger>
+          <Reveal
+            className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2"
+            stagger
+          >
             {commitments.map((c) => (
               <div key={c.title} data-reveal-item className="flex gap-4">
                 <span className="mt-1.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-forest text-glow">
@@ -211,10 +242,17 @@ export default async function Home() {
                 <ArrowLink href="/get-involved?type=donation" tone="gold">
                   Donate
                 </ArrowLink>
-                <ArrowLink href="/get-involved?type=volunteering" tone="outline-dark">
+                <ArrowLink
+                  href="/get-involved?type=volunteering"
+                  tone="outline-dark"
+                >
                   Volunteer
                 </ArrowLink>
-                <ArrowLink href={siteConfig.whatsappHref} tone="outline-dark" external>
+                <ArrowLink
+                  href={siteConfig.whatsappHref}
+                  tone="outline-dark"
+                  external
+                >
                   WhatsApp us
                 </ArrowLink>
               </div>
