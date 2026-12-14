@@ -52,7 +52,7 @@ export default function Navbar() {
     <>
       {/* A cream pill, so it reads on the photo hero and on paper alike. */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-        <div className="pointer-events-auto flex w-full max-w-5xl items-center justify-between gap-4 rounded-full border border-hairline bg-paper/90 py-2 pl-4 pr-2 shadow-[0_10px_30px_-12px_rgba(42,29,20,0.35)] backdrop-blur-xl">
+        <div className="pointer-events-auto flex w-full max-w-5xl items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] rounded-full border border-hairline bg-paper/90 py-2 pl-4 pr-2 shadow-[0_10px_30px_-12px_rgba(42,29,20,0.35)] backdrop-blur-xl">
           <Link
             href="/"
             className="min-w-0 shrink"
@@ -77,7 +77,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 lg:justify-self-end">
             <Link
               href={DONATE_HREF}
               className="btn group hidden items-center gap-2 bg-signal py-2.5 pl-5 pr-4 text-[13px] font-semibold text-snow hover:bg-[#8f3918] sm:inline-flex"
@@ -116,7 +116,10 @@ export default function Navbar() {
           ref={overlay}
           className="fixed inset-0 z-40 bg-paper/97 backdrop-blur-2xl lg:hidden"
         >
-          <nav className="flex h-full flex-col justify-center gap-1 px-8" aria-label="Mobile">
+          <nav
+            className="flex h-full flex-col justify-center gap-1 px-8"
+            aria-label="Mobile"
+          >
             {siteConfig.nav.map((item) => (
               <Link
                 key={item.href}
