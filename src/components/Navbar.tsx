@@ -52,20 +52,23 @@ export default function Navbar() {
     <>
       {/* A cream pill, so it reads on the photo hero and on paper alike. */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-        <div className="pointer-events-auto flex w-full max-w-5xl items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] rounded-full border border-hairline bg-paper/90 py-2 pl-4 pr-2 shadow-[0_10px_30px_-12px_rgba(42,29,20,0.35)] backdrop-blur-xl">
+        <div className="pointer-events-auto flex w-full max-w-5xl items-center justify-between gap-4 rounded-full border border-hairline bg-paper/90 p-2 lg:grid lg:grid-cols-3 shadow-[0_10px_30px_-12px_rgba(42,29,20,0.35)] backdrop-blur-xl">
           <Link
             href="/"
-            className="min-w-0 shrink"
+            className="flex min-w-0 shrink items-center lg:justify-self-start"
             onClick={() => setOpen(false)}
             aria-label={`${siteConfig.name}, home`}
           >
             <Logo
-              size={30}
+              size={38}
               textClassName="text-[15px] sm:text-[17px] text-ink truncate"
             />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
+          <nav
+            className="hidden items-center justify-center gap-6 lg:flex lg:justify-self-center"
+            aria-label="Main"
+          >
             {siteConfig.nav.slice(1).map((item) => (
               <Link
                 key={item.href}
